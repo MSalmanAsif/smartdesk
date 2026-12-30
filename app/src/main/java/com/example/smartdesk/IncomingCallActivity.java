@@ -72,6 +72,18 @@ public class IncomingCallActivity extends AppCompatActivity {
     }
 
     private void answerAndStartAi() {
+        String callerLabel = tvCallerNumber.getText().toString();
+        boolean isWaCall = callerLabel.contains("(WA)");
+
+        if (!isWaCall && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                ContextCompat.checkSelfPermission(this, Manifest.permission.ANSWER_PHONE_CALLS)
+                        == PackageManager.PERMISSION_GRANTED) {
+            TelecomManager tm = (TelecomManager) getSystemService(Context.TELECOM_SERVICE);
+            if (tm != null) {
+                try { tm.acceptRingingCall(); } catch (Exception ignored) {}
+            }
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
                 ContextCompat.checkSelfPermission(this, Manifest.permission.ANSWER_PHONE_CALLS)
                         == PackageManager.PERMISSION_GRANTED) {
