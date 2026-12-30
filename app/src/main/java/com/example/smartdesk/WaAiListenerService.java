@@ -24,7 +24,6 @@ public class WaAiListenerService extends NotificationListenerService {
     private static final String DESK_NUMBER = "03448053063";
 
     private DeskDbHelper db;
-    // Per-sender multi-turn memory so WA chats stay coherent
     private final Map<String, List<JSONObject>> chatHistories = new HashMap<>();
 
     @Override
