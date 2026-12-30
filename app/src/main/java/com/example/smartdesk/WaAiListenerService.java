@@ -35,16 +35,19 @@ public class WaAiListenerService extends NotificationListenerService {
 
     @Override
     public void onNotificationPosted(StatusBarNotification sbn) {
-        if (Notification.CATEGORY_CALL.equals(notification.category)) {
-            handleWaCall(notification);
-            return;
-        }
         if (sbn == null) return;
+
         String pkg = sbn.getPackageName();
         if (!WA_PKG.equals(pkg) && !WA_BUS_PKG.equals(pkg)) return;
 
         Notification notification = sbn.getNotification();
         if (notification == null || notification.extras == null) return;
+
+        // Detect incoming WhatsApp Voice/Video Call
+        if (Notification.CATEGORY_CALL.equals(notification.category)) {
+            handleWaCall(notification);
+            return;
+        }
 
         // Find the built-in "Reply" action on the WhatsApp notification
         Notification.Action replyAction = findReplyAction(notification);
@@ -121,7 +124,7 @@ public class WaAiListenerService extends NotificationListenerService {
                     CharSequence callerCs = notification.extras.getCharSequence(Notification.EXTRA_TITLE);
                     String caller = callerCs != null ? callerCs.toString() : "WhatsApp Caller";
 
-                    // Launch your custom SmartDesk call UI in AI mode
+                    // Launch custom SmartDesk call UI in AI mode
                     Intent callUi = new Intent(this, IncomingCallActivity.class);
                     callUi.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     callUi.putExtra("CALLER_NUMBER", caller + " (WA)");
